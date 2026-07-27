@@ -1,0 +1,10 @@
+flowchart LR
+  Owner["Owner console"] --> Workspace["TRACE workspace"]
+  Workspace --> Brain["Remote Brain / control plane"]
+  Workspace -. "configured, currently degraded" .-> Local["Owner-operated local model"]
+  Brain --> PrivateModel["Remote private TaiwanLLM"]
+  Brain --> Providers["Approved cloud providers"]
+  Brain --> Evidence["Tasks, evidence, approval"]
+  Validator["Isolated blockchain validator"] --> Chain["Private experimental chain"]
+  Chain --> Gate["Read-only public RPC gate"]
+  Local -. "bounded coexistence test" .-> Validator
