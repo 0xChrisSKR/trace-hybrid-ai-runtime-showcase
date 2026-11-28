@@ -24,13 +24,13 @@ A single model endpoint does not solve the whole operating problem.
 
 | Area | Verified state | Boundary |
 |---|---|---|
-| Local AI node | Ubuntu, Intel i9 CPU, approximately 16 GB RAM | Owner-operated; no public endpoint |
-| Local model | Ollama with qwen3:4b Q4_K_M | CPU inference; exact short-response compliance failed |
-| Remote local model | TaiwanLLM 7B Q4_K_M through llama.cpp | Private service; Traditional Chinese completion passed |
+| Local AI node | Owner-operated Linux lab, CPU inference | No public endpoint |
+| Local model | Ollama with a small Qwen model | CPU inference; exact short-response compliance failed |
+| Remote private model | TaiwanLLM through llama.cpp | Private service; Traditional Chinese completion passed |
 | Brain / control plane | Application, orchestration, provider registry, and AI gateway services active | Internal topology omitted |
 | Provider routing | Explicit Google route returned a model response | Bounded test; not an availability guarantee |
 | Default fallback | Failed to recover from a provider-credit error | Current state is degraded |
-| Owner-console local route | Configured | Current Gateway/tunnel transport unavailable |
+| Owner-console local route | Configured | Current gateway/tunnel transport unavailable |
 | Blockchain coexistence | Local inference ran while block production continued | Bounded test, not a soak test |
 
 ## Architecture
@@ -53,23 +53,14 @@ Private addresses, ports, peer identities, validator identity, service accounts,
 
 ## Local AI Node
 
-Public-safe hardware evidence:
-
-- Ubuntu 22.04.5 LTS.
-- Intel Core i9-11900K, 8 cores / 16 threads.
-- Approximately 16 GB RAM and 8 GB swap.
-- Approximately 98 GiB root storage.
-- Two legacy NVIDIA devices are PCI-visible, but no usable driver or VRAM state was verified.
+The local node is an owner-operated Linux lab running CPU inference. Hardware identifiers, capacity figures, and device inventories are omitted from this public README.
 
 Current model evidence:
 
-- Ollama 0.30.10.
-- qwen3:4b, GGUF Q4_K_M.
-- Private listener and successful generation/chat requests.
+- A private local Ollama service successfully handled generation and chat requests.
 - Traditional Chinese response passed.
-- Runtime reported zero VRAM allocation, so the workload is classified as CPU inference.
+- The workload is classified as CPU inference.
 - Exact short-response instruction compliance failed.
-- The process is not attached to a visible active Ollama systemd unit on this node.
 
 Historical TaiwanLLM sidecar work on the local node is documented as historical only. The current TaiwanLLM runtime is on the remote model-serving node.
 
@@ -77,7 +68,7 @@ Historical TaiwanLLM sidecar work on the local node is documented as historical 
 
 The remote node is more than a transport hop. Evidence verifies:
 
-- TaiwanLLM 7B model serving through llama.cpp.
+- TaiwanLLM model serving through llama.cpp.
 - Ollama model serving.
 - An AI application and authentication boundary.
 - A LangGraph-based orchestration runtime.
@@ -98,18 +89,7 @@ This supports “explicit multi-provider routing implemented and validated.” I
 
 ## Blockchain Coexistence
 
-The local AI node also operates the current sole observed signer for a private experimental Clique chain. AI and blockchain processes have separate responsibilities and no observed AI path to validator secrets.
-
-Current public-safe evidence:
-
-- chain start derived from the first nonzero-timestamp block: 2025-12-12 Asia/Taipei;
-- chain age at the 2026-07-27 sample: 227 days;
-- height at the sample: 3,865,261;
-- 100 consecutive headers with zero number gaps and zero parent-hash mismatches;
-- exact five-second spacing across the sample;
-- model inference overlapped continued block production.
-
-These are bounded observations. No all-time uptime, public-mainnet, decentralization, or adoption claim is made.
+A private experimental chain was running in a process isolated from the AI control path. A bounded test showed local model inference overlapping continued block production. No all-time uptime, public-mainnet, decentralization, or adoption claim is made.
 
 ## Verification Matrix
 
@@ -122,9 +102,7 @@ These are bounded observations. No all-time uptime, public-mainnet, decentraliza
 | Explicit cloud-provider routing | Pass |
 | Default provider fallback | Fail |
 | Local AI and block production coexistence | Pass, bounded |
-| 100-header chain continuity | Pass |
 | Owner-console end-to-end local route | Down |
-| Public status safety | Design complete; deployment blocked by an existing leaking status field |
 
 Full evidence and boundaries:
 
@@ -136,16 +114,7 @@ Full evidence and boundaries:
 
 ## Public Live Status
 
-A public status surface is proposed but not deployed. It must:
-
-- probe upstreams server-side;
-- expose only `healthy`, `degraded`, `offline`, or `unknown`;
-- timestamp and cache results;
-- publish chain height and latest-block age without topology;
-- discard raw upstream errors;
-- omit endpoints, ports, hostnames, services, peers, validators, accounts, and model paths.
-
-The current application-side local-model status response contains a private endpoint field. It must be replaced by an allowlisted projection before any public integration.
+A public status surface is proposed but not deployed. If it is published later, it should expose only coarse states such as `healthy`, `degraded`, `offline`, or `unknown`, and must omit private infrastructure details.
 
 ## My Role
 
@@ -174,8 +143,6 @@ Excluded or qualified:
 - Healthy end-to-end OpenClaw local routing.
 - Active Nginx or Docker on the Brain node.
 - Current Mac runtime operation.
-
-Chinese WITS, 104, and interview copy is in [docs/WITS_104_INTERVIEW_COPY_ZH.md](docs/WITS_104_INTERVIEW_COPY_ZH.md).
 
 ## Claim Boundary
 
